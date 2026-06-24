@@ -15,8 +15,8 @@ aliases: [student-teacher learning]
 
 ## 代表工作
 - [[DreamWaQ]]: 作为对比思路出现，但本文更强调 asymmetric actor-critic 与联合估计。
+- [[ExtremeParkour]]: 不只蒸馏动作，还蒸馏 obstacle-conditioned heading，是 teacher-student 在 parkour 场景下的强化版本。
 
 ## 相关概念
 - [[Asymmetric Actor-Critic]]
 - [[Adaptive Bootstrapping]]
-

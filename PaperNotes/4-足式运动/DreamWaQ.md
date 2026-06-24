@@ -4,40 +4,42 @@ method_name: "DreamWaQ"
 authors: [I Made Aswin Nahrendra, Byeongho Yu, Hyun Myung]
 year: 2023
 venue: "ICRA 2023"
-tags: [quadrupedal-locomotion, proprioception, terrain-imagination, state-estimation, sim-to-real, reinforcement-learning]
+tags: [quadrupedal-locomotion, proprioception, sim-to-real, reinforcement-learning, terrain-adaptation, robustness]
 zotero_collection: ""
 image_source: local
-arxiv_html: https://arxiv.org/abs/2301.10602
+paper_url: https://ieeexplore.ieee.org/document/10161144/
 created: 2026-06-23
 ---
 
 # 论文笔记：DreamWaQ: Learning Robust Quadrupedal Locomotion With Implicit Terrain Imagination via Deep Reinforcement Learning
 
+> 正式发表：IEEE ICRA 2023，2023-05-29 至 2023-06-02
+
 ## 元信息
 
-| 项目 | 内容 |
-|------|------|
-| 题目 | DreamWaQ: Learning Robust Quadrupedal Locomotion With Implicit Terrain Imagination via Deep Reinforcement Learning |
-| 方法/系统名 | DreamWaQ |
-| 作者 | I Made Aswin Nahrendra, Byeongho Yu, Hyun Myung |
-| 机构 | KAIST |
-| 年份 | 2023 |
-| 发表位置 | ICRA 2023 |
-| 链接 | [arXiv](https://arxiv.org/abs/2301.10602) / [PDF](https://arxiv.org/pdf/2301.10602) / [Project](https://sites.google.com/view/dreamwaq) / [Code](https://github.com/Manaro-Alpha/DreamWaQ) |
-| 相关方向 | quadrupedal-locomotion |
+| 项目     | 内容                                                                                                                                                                                         |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 题目     | DreamWaQ: Learning Robust Quadrupedal Locomotion With Implicit Terrain Imagination via Deep Reinforcement Learning                                                                         |
+| 方法/系统名 | DreamWaQ                                                                                                                                                                                   |
+| 作者     | I Made Aswin Nahrendra, Byeongho Yu, Hyun Myung                                                                                                                                            |
+| 机构     | KAIST                                                                                                                                                                                      |
+| 年份     | 2023                                                                                                                                                                                       |
+| 发表位置   | IEEE International Conference on Robotics and Automation (ICRA 2023), 2023-05-29 至 2023-06-02                                                                                              |
+| 链接     | [IEEE Xplore](https://ieeexplore.ieee.org/document/10161144/) / [DOI](https://doi.org/10.1109/ICRA48891.2023.10161144) / [Project](https://sites.google.com/view/dreamwaq) / [Code](https://github.com/Manaro-Alpha/DreamWaQ) |
+| 相关方向   | quadrupedal-locomotion                                                                                                                                                                     |
 
 ---
 
 ## 讲解摘要
 
-DreamWaQ 研究的是“只靠本体感觉，四足机器人能不能学会在复杂地形上稳定走很远”。作者没有显式做世界模型，而是让策略在训练中隐式学会“想象”地形属性：一边用历史 proprioception 估计身体速度和隐变量上下文，一边让 critic 看到 privileged state 来拉动 policy 学到更稳的动作。结果是在 Unitree A1 上实现了对崎岖户外地形、楼梯、坡地的零样本实机行走。
+DreamWaQ 想解决的是：四足机器人在看不见地形的情况下，能不能只靠 [[Proprioception]] 学会在复杂户外地形上稳定走很远。作者没有做显式地图或视觉感知，而是让策略从历史本体感觉里“隐式想象”地形，把速度估计、上下文表征和强化学习绑在一起训练，最后在 Unitree A1 上实现了崎岖地形、楼梯和坡地的零样本实机行走。
 
 核心贡献：
 
-1. **问题定义/切入点**：把 blind locomotion 的难点从“缺视觉”转成“如何仅靠 proprioception 形成地形表征”。
-2. **方法设计**：提出 [[Asymmetric Actor-Critic]] + [[Context-Aided Estimator Network]]，并用 [[Adaptive Bootstrapping]] 稳定训练。
-3. **实验结论**：在 command tracking、抗扰动、真实户外长距离行走上都优于对比方法。
-4. **可借鉴点**：对 `go2_moe_cts` 很像“学生策略 + 隐式地形上下文 + 预测未来状态”的可落地版本。
+1. **问题切入点**：把 blind locomotion 的难点定义为“如何从 proprioception 恢复地形上下文”。
+2. **方法设计**：提出 [[Asymmetric Actor-Critic]] + [[Context-Aided Estimator Network]] + [[Adaptive Bootstrapping]]。
+3. **实验结论**：在 command tracking、抗扰动和真实户外长距离行走上都优于对比方法。
+4. **可借鉴点**：适合借鉴到 quadruped / sim-to-real / blind locomotion 里的学生策略训练。
 
 ---
 
@@ -45,21 +47,21 @@ DreamWaQ 研究的是“只靠本体感觉，四足机器人能不能学会在�
 
 ### Introduction 里的问题动机
 
-作者认为，传统模型控制依赖复杂状态估计和手工调参，而视觉/激光等外感知虽然能帮规划，但在雨、暗光、遮挡、泥地等场景并不可靠。纯 proprioception 又常常只能在有限场景里证明有效，缺少长距离、真实户外、复杂地形的稳定验证。
+传统四足控制依赖状态估计、轨迹优化和手工调参；外感知虽然能帮规划，但在雨、暗光、遮挡、泥地等场景并不稳定。作者认为，纯 proprioception 方法虽然更轻，但很少真正证明自己能在长距离、真实户外、复杂地形下持续工作。
 
 ### Related Work 里的历史脉络
 
-相关工作大致分三类：带外感知的 perceptive locomotion、只用 proprioception 的鲁棒 locomotion、以及 teacher-student / estimator 辅助的策略学习。前两类要么依赖重感知，要么泛化和长时程能力不足；第三类能提速训练，但如果估计器不稳，策略会被早期噪声拖垮。
+相关工作大致分三类：带视觉/激光的 perceptive locomotion、只用 proprioception 的鲁棒 locomotion，以及 teacher-student / estimator 辅助训练。前两类要么感知成本高，要么泛化不足；第三类能提速训练，但早期估计噪声容易把策略带偏。
 
 ### 本文要填的 gap
 
-- Gap 1: 纯 proprioception 下难以同时学到身体状态和地形上下文。
-- Gap 2: teacher-student 或 estimator 辅助训练容易被早期噪声污染。
-- Gap 3: 许多方法停留在仿真或短距离验证，缺少真实户外长程鲁棒性。
+- Gap 1: 纯 proprioception 很难同时恢复身体状态和地形上下文。
+- Gap 2: 估计器辅助训练容易被早期噪声污染。
+- Gap 3: 很多方法停留在仿真或短距离验证，缺少长程实机证据。
 
 ### 作者的核心假设
 
-如果 policy 能从历史 proprioception 中恢复出“地形相关隐变量”，再让 critic 看到 privileged state 做对齐，那么 policy 就能学出接近有地图/有视觉系统的鲁棒性；但前提是估计器必须足够稳，否则 bootstrapping 会反噬训练。
+如果 policy 能从历史 proprioception 里学到隐式 terrain context，再让 critic 看到 privileged state 拉动训练，那么策略就能学到接近“有地图”的鲁棒性；但前提是 estimator 足够稳。
 
 ---
 
@@ -67,65 +69,81 @@ DreamWaQ 研究的是“只靠本体感觉，四足机器人能不能学会在�
 
 ### 符号与变量约定
 
-论文把环境建模成 POMDP。$o_t$ 是当前 proprioceptive observation，$o_t^H$ 是长度为 $H$ 的历史窗口；$s_t$ 是 privileged state；$a_t$ 是 12 维关节目标偏移；$v_t$ 是身体速度；$z_t$ 是 latent context；$d_t$ 和 $h_t$ 分别代表扰动和地形高度图。Policy 用 $o_t^H, v_t, z_t$ 输出动作，critic 用 $s_t$ 学 value。
+论文把任务写成[[Partially Observable Markov Decision Process]]。$o_t^H$ 是历史 proprioceptive observations，$o_t$ 是当前观测，$s_t$ 是 privileged observations，$a_t$ 是动作，$v_t$ 是身体速度，$z_t$ 是 terrain context latent。actor 只用部署时可得信息，critic 训练时可看更多。
 
 ### 关键算法结构图解读
 
-![DreamWaQ overview](../assets/DreamWaQ/page-1.png)
+![DreamWaQ overview|585](../assets/DreamWaQ/overview-crop.png)
 
-- **图中数据流**：历史 proprioception 进入 CENet，输出速度估计 $v_t$ 和上下文 $z_t$；actor 结合它们输出动作 $a_t$；critic 训练时使用 privileged state 提供更强监督。
-- **每个模块的作用**：actor 负责部署时可用的策略；critic 负责训练时提供“看得更多”的价值估计；CENet 负责把历史感觉压成可用的状态和地形表征。
-- **为什么这个结构适合本文任务**：blind locomotion 不能直接看地形，只能从运动反馈反推环境，因而最关键的能力是“从过去推未来”和“从局部推上下文”。
+- **图中数据流**：历史 proprioception 进入 CENet，输出速度估计和 context latent；actor 用它们输出动作；critic 用 privileged state 学 value。
+- **每个模块的作用**：actor 负责部署，critic 负责训练，CENet 负责把时序感觉压成可用状态。
+- **为什么适合本文任务**：blind locomotion 不能直接看地形，只能从过去的接触和姿态里反推环境。
 
 ### 方法总览
 
-DreamWaQ 不是显式预测世界状态的 world model，而是把“预测身体速度 + 重建下一时刻观测 + 学 latent context”合并进一个共享编码器里。policy 直接输出关节角目标，由 PD 控制器执行；训练时用 PPO 和域随机化，把策略逼到更强的地形泛化。
+DreamWaQ 不是显式 world model，而是把“估计身体速度 + 重建下一观测 + 学 latent context”合成一个共享编码器。训练时用 PPO 和域随机化，部署时只保留 proprioception 路径。
 
 ### 推理链
 
-1. **问题约束**：机器人看不到地形，只能靠 proprioception 反推当前环境。
-2. **设计选择**：用 asymmetric actor-critic 让 critic 看到 privileged state，同时让 actor 只用历史 proprioception。
-3. **为什么这样设计**：critic 提供更强训练信号，actor 学到从部分观测中“补全”地形线索的能力。
-4. **与已有方法的区别**：相比纯 student-teacher，DreamWaQ 不是简单模仿动作，而是联合估计速度和上下文，并显式预测 next observation。
-5. **可能的代价**：训练和系统结构更复杂，且仍然依赖接触后才能修正对障碍的理解。
+1. **问题约束**：机器人看不到地形，只能靠 proprioception 推断当前环境。
+2. **设计选择**：用 asymmetric actor-critic，让 critic 看 privileged state，让 actor 只看弱观测。
+3. **为什么这样设计**：更强的训练信号能逼策略学会补全缺失信息。
+4. **与已有方法的区别**：不是只模仿动作，而是联合估计速度和上下文。
+5. **可能的代价**：结构更复杂，且仍然是接触后修正，不是提前避障。
 
 ### 核心模块
 
 #### 模块 1：[[Asymmetric Actor-Critic]]
 
-- **解决的问题**：训练阶段需要更强监督，部署阶段又只能用 proprioception。
-- **输入/输出**：actor 输入 $o_t^H, v_t, z_t$，critic 输入 $s_t$。
-- **内部逻辑**：critic 用 privileged state 学 value；actor 在更弱输入下学到接近的行为。
-- **为什么可能有效**：训练时信息不对称，能把“看得见的知识”压到“看不见的策略”里。
-- **可能失败场景**：privileged 信息与实际部署差异太大时，actor 学到的表征会漂移。
+- **解决的问题**：训练和部署信息不对称。
+- **输入/输出**：actor 输入 $o_t^H, \hat v_t, z_t$，critic 输入 $s_t$。
+- **内部逻辑**：critic 用 privileged state 学 value，actor 学会在更弱输入下行动。
+- **为什么可能有效**：把“看得见的知识”压到“看不见的策略”里。
+- **可能失败场景**：privileged state 和真实部署差异过大时会漂移。
 
 #### 模块 2：[[Context-Aided Estimator Network]]
 
-- **解决的问题**：只估身体速度不够，还要把环境上下文编码出来。
-- **输入/输出**：输入历史观测 $o_t^H$，输出速度 $\tilde v_t$ 和上下文 $z_t$。
-- **内部逻辑**：共享 encoder，两个 head；一个做速度回归，一个做 next observation reconstruction。
-- **为什么可能有效**：重建下一步观测迫使编码器学习时间动力学和 terrain cues。
-- **可能失败场景**：历史窗口太短或 terrain 变化太剧烈时，latent 会欠表达。
+- **解决的问题**：只估速度不够，还要学 terrain context。
+- **输入/输出**：输入历史观测 $o_t^H$，输出 $\tilde v_t$ 和 $z_t$。
+- **内部逻辑**：共享 encoder + body velocity head + next-observation decoder。
+- **为什么可能有效**：重建下一步观测会逼 encoder 学时序动力学和地形线索。
+- **可能失败场景**：历史窗口太短或地形变化太剧烈时 latent 不够。
 
 #### 模块 3：[[Adaptive Bootstrapping]]
 
 - **解决的问题**：早期 estimator 噪声大，直接 bootstrapping 会伤 policy。
-- **输入/输出**：输入多环境 episodic reward 的 CV，输出 bootstrapping 概率。
-- **内部逻辑**：$p_{boot}=1-\tanh(CV(R))$；reward 越稳定，越敢用 estimator。
-- **为什么可能有效**：把“何时信估计器”变成训练内的自适应门控。
-- **可能失败场景**：reward 稳定但估计器仍偏时，会过早放大错误。
+- **输入/输出**：输入 episodic reward 的 CV，输出 bootstrapping 概率。
+- **内部逻辑**：$p_{boot} = 1 - \tanh(CV(R))$，reward 越稳定越敢 bootstrap。
+- **为什么可能有效**：把“何时信估计器”做成训练内的自适应门控。
+- **可能失败场景**：reward 稳定但 estimator 仍偏时，会过早放大错误。
 
 ### 关键公式或算法
 
 #### CENet loss
 
 $$
-L_{CE}=L_{est}+L_{VAE}
+L_{CE} = L_{est} + L_{VAE}
 $$
 
-- **这一步在方法链条中的位置**：它是 CENet 的核心训练目标。
-- **符号含义**：$L_{est}$ 监督速度估计，$L_{VAE}$ 约束 latent context 和下一步观测重建。
-- **直觉解释**：让编码器既要“猜自己怎么动”，也要“猜环境下一步会怎么变”。
+- **这一步在方法链条中的位置**：CENet 的核心训练目标。
+- **符号含义**：$L_{est}$ 是速度回归损失，$L_{VAE}$ 是重建与 KL 约束。
+- **直觉解释**：既要猜“自己怎么动”，也要猜“下一时刻会看到什么”。
+
+#### 速度估计与重建
+
+$$
+L_{est} = MSE(\tilde v_t, v_t)
+$$
+
+$$
+L_{VAE} = MSE(\tilde o_{t+1}, o_{t+1}) + \beta D_{KL}(q(z_t|o_t^H)\|p(z_t))
+$$
+
+#### AdaBoot
+
+$$
+p_{boot} = 1 - \tanh(CV(R))
+$$
 
 ---
 
@@ -133,38 +151,44 @@ $$
 
 ### 关键图表解读
 
-![CENet and reward](../assets/DreamWaQ/page-3.png)
+![CENet architecture|697](../assets/DreamWaQ/cenet-crop.png)
 
-这页图最重要的是两件事：一是 CENet 的双头共享编码器，二是 reward 里额外加入了 power distribution，说明作者不只关心走得动，也关心长时间运行的热稳定性。
+这页最关键的是两件事：CENet 的双头共享编码器，以及 reward 里加入 power distribution，说明作者不只关心能走，还关心长期热稳定性。
 
 ### 主结果
 
-| 设置/方法 | 指标 | 结果 | 说明 |
-|-----------|------|------|------|
-| Baseline | survival rate | 20.51% | 最容易在扰动下倒下 |
-| EstimatorNet | max push | 0.871 m/s | 有估计器但缺上下文 |
-| DreamWaQ w/ AdaBoot | survival rate | 95.23% | 最稳的完整版本 |
+| 方法 | Max push (m/s) | Survival rate (%) |
+|------|------:|------:|
+| Baseline | 0.511 ± 0.053 | 20.51 ± 6.44 |
+| AdaptationNet | 0.714 ± 0.096 | 82.37 ± 2.49 |
+| EstimatorNet | 0.871 ± 0.124 | 80.92 ± 5.73 |
+| DreamWaQ w/o AdaBoot | 1.015 ± 0.121 | 90.71 ± 1.25 |
+| DreamWaQ w/ AdaBoot | 1.121 ± 0.164 | 95.23 ± 1.61 |
 
-这些结果支持了一个明确 claim：不是单纯加 estimator 就够了，关键是“上下文估计 + 自适应 bootstrapping + asymmetric training”一起起作用。
+![Robustness table](../assets/DreamWaQ/robustness-table-crop.png)
+
+**结果说明了什么**：完整 DreamWaQ 在抗扰动和存活率上最好，说明不是单靠 estimator 就够，而是上下文估计 + asymmetric training + AdaBoot 一起起作用。
 
 ### 消融实验
 
-- **去掉 AdaBoot**：鲁棒性下降，说明训练早期的 bootstrapping 噪声确实会伤策略。
+- **去掉 AdaBoot**：鲁棒性下降，说明早期 bootstrapping 噪声确实会伤策略。
 - **只做速度估计**：估计误差更大，说明 terrain context 对 body state estimation 有帮助。
 
 ### 定性结果 / 图片设计
 
-![Real-world reflex and trajectory](../assets/DreamWaQ/page-6.png)
+![Foot reflex](../assets/DreamWaQ/reflex-crop.png)
 
-- **图在讲什么**：上半部分是踩空、打滑时的 foot reflex；下半部分是户外两条长路径轨迹。
-- **图如何服务论文叙事**：它把“能在仿真里跑”升级成“能在真实复杂地形上持续走”。
-- **图示设计评价**：图例和时间轴清楚，但证据主要仍是案例型展示，不是大规模实地统计。
+![Outdoor trajectory](../assets/DreamWaQ/outdoor-trajectory-crop.png)
+
+- **图在讲什么**：第一张图展示踩空、打滑时的 foot reflex；第二张图展示两条户外长距离轨迹。
+- **图如何服务论文叙事**：把“仿真能跑”提升成“真实复杂地形能持续走”。
+- **图示设计评价**：证据直观，但仍偏案例式展示。
 
 ### 实验设计评价
 
-- **比较是否公平**：基线对齐了网络和随机种子，比较基本可信。
+- **比较是否公平**：baseline 对齐了网络和随机种子，比较基本可信。
 - **指标是否足够**：command tracking、push robustness、长距离轨迹组合起来比较完整。
-- **是否覆盖真实边界**：覆盖了户外和湿滑地形，但高台阶这类“要先看见再走”的场景仍未解决。
+- **是否覆盖真实边界**：覆盖了户外和湿滑地形，但高台阶这类先验规划问题仍未解决。
 
 ---
 
@@ -172,15 +196,15 @@ $$
 
 ### 论文自己的结论
 
-DreamWaQ 证明了仅用 proprioception 的四足策略也能在复杂户外地形上实现较强鲁棒性，并且能零样本迁移到真实机器人。
+DreamWaQ 证明了只靠 proprioception 也能在复杂户外地形上实现较强鲁棒性，并能零样本迁移到真实四足机器人。
 
 ### 论文承认的不足
 
-作者明确承认，当前方法必须先通过腿部接触感知障碍，因而对高台阶、需要提前规划的结构性障碍仍然不够好。
+作者明确承认它仍然依赖接触后修正，面对高台阶等需要提前规划的结构性障碍还不够。
 
 ### 作者给出的未来方向
 
-未来要把 exteroception 融入 locomotion system，提前做 gait planning，而不是等撞到障碍后再修正。
+把 exteroception 融入 locomotion system，做更好的 gait planning 和 obstacle anticipation。
 
 ---
 
@@ -188,15 +212,15 @@ DreamWaQ 证明了仅用 proprioception 的四足策略也能在复杂户外地�
 
 ### 这篇论文真正优秀的地方
 
-1. **问题 framing**：不是泛泛做“更强 RL”，而是聚焦 blind locomotion 的信息瓶颈。
-2. **方法闭环**：CENet、asymmetric training、AdaBoot 三者逻辑是连起来的，不是拼装。
-3. **实机证据**：户外长距离和湿滑场景让 claim 更可信。
+1. **问题 framing 清楚**：不是泛泛做 RL，而是聚焦 blind locomotion 的信息瓶颈。
+2. **方法闭环**：CENet、asymmetric training、AdaBoot 逻辑连贯。
+3. **实机证据强**：户外长距离和湿滑场景让 claim 更可信。
 
 ### 主要不足
 
-1. **仍是接触后适应**：对需要提前规避的障碍不够。
-2. **world model 成分偏隐式**：更像 latent estimation，而不是显式可控的预测模型。
-3. **定量边界有限**：缺少更大规模、更多机器人平台的系统性测试。
+1. **仍是接触后适应**：对必须提前避障的任务不够。
+2. **latent 解释性弱**：terrain context 是隐式的，可控性有限。
+3. **测试边界有限**：缺少更多平台和更大规模的系统性验证。
 
 ### Claim-Evidence 对齐
 
@@ -208,7 +232,7 @@ DreamWaQ 证明了仅用 proprioception 的四足策略也能在复杂户外地�
 
 ### 一句话评价
 
-这篇是“blind quadruped locomotion 里非常像样的中间件”：不是最终 world model，但已经把“预测下一步状态”这条线走通了。
+> 这是一篇把 blind quadruped locomotion 的“估计-控制-鲁棒性”闭环做得很完整的工作。
 
 ---
 
@@ -216,9 +240,9 @@ DreamWaQ 证明了仅用 proprioception 的四足策略也能在复杂户外地�
 
 ### 可以直接借鉴
 
-- `go2_moe_cts` 可以直接参考它的 [[Asymmetric Actor-Critic]] 训练范式。
-- 可以把历史 proprioception encoder 改成“速度估计 + 下一状态预测 + latent context”三头结构。
-- [[Adaptive Bootstrapping]] 很适合处理 teacher/student 早期噪声。
+- [[Asymmetric Actor-Critic]] 很适合四足 sim-to-real 训练。
+- 历史 proprioception + velocity estimation + latent context 的结构可以直接改到学生策略里。
+- [[Adaptive Bootstrapping]] 适合处理 early-stage teacher / estimator 噪声。
 
 ### 需要谨慎借鉴
 
@@ -227,8 +251,8 @@ DreamWaQ 证明了仅用 proprioception 的四足策略也能在复杂户外地�
 
 ### 可以延伸的问题
 
-- 把 CENet 改成真正的短时世界模型，预测未来 $k$ 步 proprioception / contact / terrain latent。
-- 把 DreamWaQ 的结构和 [[Mixture-of-Experts]] 结合，按地形模式切换子策略。
+- 把 CENet 改成短时 world model，预测未来 $k$ 步 proprioception / contact / terrain latent。
+- 和 [[Mixture-of-Experts]] 结合，按地形模式切换子策略。
 
 ---
 
@@ -238,25 +262,22 @@ DreamWaQ 证明了仅用 proprioception 的四足策略也能在复杂户外地�
 
 - [[Quadrupedal Locomotion]]：典型四足运动控制问题。
 - [[Proprioception]]：本文唯一部署可用的输入来源。
-- [[Reinforcement Learning]]：PPO 训练框架。
-- [[Sim-to-Real Transfer]]：核心落地目标。
 
 ### 对比
 
-- [[Teacher-Student Learning]]：DreamWaQ 不只是模仿动作，而是联合估计状态与上下文。
-- [[Domain Randomization]]：用于提升泛化，但不是本文唯一创新点。
+- [[Sim-to-Real Transfer]]：DreamWaQ 的核心卖点之一。
+- [[Teacher-Student Learning]]：与其训练范式接近。
 
 ### 相关概念
 
-- [[Asymmetric Actor-Critic]]：训练/部署信息不对称。
-- [[Context-Aided Estimator Network]]：核心估计器结构。
-- [[Adaptive Bootstrapping]]：避免早期噪声损坏训练。
-- [[Implicit Terrain Imagination]]：本文最关键的思想表达。
+- [[Implicit Terrain Imagination]]：本文标题里的核心概念，对应一张术语概念卡片，不是另一篇论文。
+- [[Asymmetric Actor-Critic]]：训练时给 critic 更强观测。
+- [[Context-Aided Estimator Network]]：共同学习速度和地形上下文。
+- [[Adaptive Bootstrapping]]：用 reward 稳定性调 bootstrapping 概率。
 
 ---
 
 ## 速查卡片
 
 > [!summary] DreamWaQ
-> 只靠 proprioception 的四足 locomotion；用 asymmetric actor-critic + CENet 让策略隐式学到 terrain context，并用 AdaBoot 稳住训练。
-
+> 只用 proprioception 学四足机器人在复杂地形上的鲁棒行走；关键是 CENet + asymmetric actor-critic + AdaBoot。

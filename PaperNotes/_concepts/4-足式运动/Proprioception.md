@@ -15,8 +15,8 @@ aliases: [本体感觉]
 
 ## 代表工作
 - [[DreamWaQ]]: 仅用 proprioception 部署到实机。
+- [[ExtremeParkour]]: 把 proprioception 和深度图结合，用于极限跳跃与 heading 预测场景下的端到端控制。
 
 ## 相关概念
 - [[Quadrupedal Locomotion]]
 - [[Implicit Terrain Imagination]]
-
