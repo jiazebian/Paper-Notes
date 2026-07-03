@@ -44,12 +44,12 @@ crictl ps --no-trunc
 aeb52454209f352744afb71897bc3a3901e1cf64794b527d8e16de5c25486a66   ...   gpu
 ```
 
-注意：`crictl exec -it aeb52454209f3 bash` 可以用短 ID，但 containerd 的 `rootfs` 路径里通常要用完整 ID。
+注意：`crictl exec -it c21587aa9f398 bash` 可以用短 ID，但 containerd 的 `rootfs` 路径里通常要用完整 ID。
 
 ### 2. 确认容器里的仓库路径
 
 ```bash
-crictl exec -it aeb52454209f3 bash
+crictl exec -it c21587aa9f398 bash
 ```
 
 进入容器后检查仓库：
