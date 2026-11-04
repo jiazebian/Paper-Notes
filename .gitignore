@@ -1,0 +1,24 @@
+# Private and machine-local Vault content
+/Career/
+/.obsidian/
+/欢迎.md
+/.trash/
+
+# Credentials and local configuration overrides
+.env
+.env.*
+!.env.example
+user-config.local.json
+*.pem
+*.key
+
+# Runtime files and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.cache/
+/tmp/
+/temp/
+.DS_Store
+Thumbs.db
