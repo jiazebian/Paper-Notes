@@ -14,7 +14,7 @@ aliases: [MPE, 多智能体粒子环境]
 3. 场景通常比 StarCraft II 微操基准简单，训练成本低。
 
 ## 代表工作
-- [[RDC]]: 在 TAG、SPREAD、REFERENCE 上评估固定与随机延迟。
+- [[PaperNotes/Multi_Agent_RL/RDC|RDC]]: 在 TAG、SPREAD、REFERENCE 上评估固定与随机延迟。
 
 ## 相关概念
 - [[SMAC]]

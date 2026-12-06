@@ -20,7 +20,7 @@ ar5iv 的 asset 编号（x1.png, x2.png...）**不一定对应论文的 Figure �
 
 ### 来源 A: arXiv HTML（首选）
 - WebFetch `https://arxiv.org/html/{arxiv_id}` → 提取 `<figure>` 的 img src
-- 先统计论文 Figure 总数，确保提取完整
+- 根据图注定位笔记选用的图表，核对对应图片及必要子图是否完整
 
 ### 来源 B: 项目主页（补充）
 - 从论文摘要/HTML 中查找项目主页（关键词：`project page`、`github.io`、`our website`）
@@ -39,7 +39,7 @@ pdfimages -png "{TEMP_DIR}/paper.pdf" "{笔记所在目录}/assets/{方法名}_f
 
 ## 选择性本地化（解决外链不可达）
 
-arXiv 外链在某些网络环境下不稳定。笔记保存后自动运行可达性检查：
+arXiv 外链在某些网络环境下不稳定。排查外链不可达问题时，可运行以下检查：
 
 ```bash
 python3 ../daily-papers/download_note_images.py "{笔记路径}"

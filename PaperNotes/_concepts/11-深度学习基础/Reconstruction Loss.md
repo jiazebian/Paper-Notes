@@ -14,7 +14,7 @@ aliases: ["重建损失"]
 3. 消融中去掉相关 loss 会削弱延迟鲁棒性。
 
 ## 代表工作
-- [[RBC]]: 使用或讨论该概念。
+- [[PaperNotes/Multi_Agent_RL/RBC|RBC]]: 使用或讨论该概念。
 
 ## 相关概念
 - [[Multi-Agent Reinforcement Learning]]

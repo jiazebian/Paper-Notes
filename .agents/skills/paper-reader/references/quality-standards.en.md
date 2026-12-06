@@ -1,51 +1,32 @@
-# Explanation depth and evidence standards
+# Mathematical, evidential and narrative review
 
-Use these standards with the English paper/concept templates. The Chinese standards describe the same contract.
+The entrypoint defines shared constraints; separate overview and close-reading guides define depth. Use these finer checks as needed for close reading, not by default for overview or as repeated prose labels or an exhaustive checklist.
 
-## Before writing
+## Explain innovations and relationships
 
-Identify the paper and actual version. Inventory the task, inputs/outputs, constraints, modules, information flow,
-training signals, inference path, figures, tables and numbered equations before arranging the note.
-Record actual source coverage; unavailable full text or supplements remain explicit gaps.
+Compare claimed contributions with the actual method; identify important ideas and designs, distinguishing standard components without a fixed count.
+Explain each innovation's difficulty, intuition, implementation and role in the whole. Arrange evidence by relevance without requiring an independent experiment or boundaries account for every design. Disclose missing direct tests when a judgment depends on them rather than inventing ablations.
+Check genuine dependencies, parallel roles and complementarities; readers should understand the parts and why they form a system.
+Label illustrative examples. Reorganizing teaching order does not establish the authors' research history.
 
-## Method explanation
+## Mathematics and data flow in close reading
 
-The main note must stand alone; concept links provide further reading and never replace a module explanation.
-Use `## Core contributions` with a third-level section for each actual contribution; do not prescribe a fixed count
-or promote every standard component to a novelty. Start with the overall information flow, then connect each
-contribution's problem, mechanism, inline math and symbol explanations, relevant figures/tables, experimental tests
-and boundaries in that contribution's section. Do not create independent mechanism/equation/figure chapters.
-Place key math where its mechanism is first explained, architecture figures near the mechanism, and results near
-the claim they test. Shared setup, system diagrams and the cross-contribution training loop may remain separate.
-State missing necessary math or direct tests rather than inventing evidence. Contributions need not each have a figure, and omitted plots need no explanation.
-Explain each functional core module separately within its contribution, using fourth-level headings when useful.
-For each module provide evidence anchors, the subproblem, inputs and temporal semantics, at least two ordered
-mechanism steps, outputs and downstream consumers, training/inference behavior, and assumptions/failure boundaries.
-Then trace a training batch, losses and gradient paths (including stop-gradient), and the deployed inference loop.
-Do not add a coverage inventory or enumerate incidental figures/equations.
-When reorganizing an existing note, preserve its sources, numbers, equations, assets and user annotations.
+Motivate key formulas, then explain important symbols, origins, terms, derivation assumptions and connections.
+Develop necessary reasoning rather than transcribing all equations; label additional derivations and simplified or rearranged expressions.
+Check conditioning, indices, expectations, summations, dimensions and gradient isolation.
+Connect training and inference: component inputs/outputs, consumers, supervision, parameter updates, and what remains or is removed during execution.
+Include shapes and implementation settings when needed for understanding or reproduction, not as an inventory. Leave blank lines around display math.
 
-## Figures, tables and equations
+## Interpret visuals and experiments
 
-Select only evidence that clarifies core mechanisms, main results or discriminating ablations. No figure quota is required per paper or contribution. Omit repeated sweeps, scene illustrations and incidental plots without enumerating them. Explain selected visuals beside the claim: necessary elements, key relationships/trends, evidential role and relevant limits. Natural prose is preferred over mandatory five-field labels. Do not ignore material counterevidence when selecting important results.
-For key tables retain needed values and conditions, explain comparisons and fairness; identify omitted rows/columns of huge appendix tables.
-For each key equation give its motivating problem, exact LaTeX, symbols and their sources, term-by-term roles,
-connections to modules/other equations, and assumptions. Other numbered equations need not be enumerated.
-Verify bound/free variables, limits, notation, expectations, gradients and stop-gradient against the source.
-Keep blank lines around display math and use aligned blocks for long expressions. Do not invent absent math/images.
+Architecture figures explain information and module relationships; result plots/tables test claims. Explain necessary elements, observations and implications locally. Address evidence limits when they affect the current judgment rather than appending disclaimers to every visual.
+Close reading retains meaningful numbers, metrics, comparison conditions and ablation controls. Distinguish training seeds, episodes and checkpoints; do not pool different protocols.
+Do not treat correlation as established causality or attribute all gains to one innovation without controls. Selection must not hide important counterevidence.
+Neither mode requires visual quotas or inventories; the overview guide defines its content responsibilities.
 
-## Concepts and verdict
+## Judge and reread
 
-Mechanism concepts need inputs/outputs, ordered mechanism, mathematical form/training signal, inference behavior,
-variants, failure boundaries and this paper's concrete usage with source anchors. Ordinary software/dataset terms may be concise.
-After reading, write a brief independent research verdict immediately after the title: novelty, strongest evidence,
-key gap/boundary and a learning/reproduction decision. Keep detailed arguments in the relevant later sections.
-Separate author claims, evidence and inference; unchecked content is not a proven flaw. Explicit no-evaluation requests take precedence.
-
-## Validation and modes
-
-Full notes use the full template and depth validator. Quick, critique and equation modes retain their requested scope,
-source, version and actual coverage; do not force a full-method template or overwrite a full note with a short one.
-Structural omissions fail. English length measurements are warnings because Chinese thresholds do not transfer directly.
-Automated checks cannot prove source accuracy or appropriate evidence selection; review key claims against the source manually.
-Preserve annotations and valid existing material when repairing notes.
+Separate author claims, evidence and inference. Preserve assumptions determining theoretical meaning and validity, and disclose missing or inaccessible key material without listing every undeveloped detail as a disclaimer.
+Prioritize novelty, design reasoning and learning value. Develop boundaries, evidence gaps and reproduction conditions according to close-reading needs and user focus; do not search for flaws merely to sound rigorous or critical.
+Check that the research problem and overall approach are clear, then review prerequisites, individual innovation explanations, their relationships, equation/visual integration and the whole training/execution process.
+Explain and connect isolated jargon or numbers. Split sentences packing framework, mechanism, novelty and qualifications according to the reader's understanding order. Remove or relocate qualifications interrupting a mechanism when they do not affect current understanding or use. Merge repetition. Passing a script does not replace this review.

@@ -24,7 +24,7 @@ $$
 
 ## 代表工作
 
-- [[VIL2C]]：在 Da-Dec-POMDP 中通过 VoI 感知资源分配调整延迟分布。
+- [[PaperNotes/Multi_Agent_RL/VIL2C|VIL2C]]：在 Da-Dec-POMDP 中通过 VoI 感知资源分配调整延迟分布。
 
 ## 相关概念
 

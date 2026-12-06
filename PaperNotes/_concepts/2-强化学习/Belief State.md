@@ -14,7 +14,7 @@ aliases: ["信念状态"]
 3. RBC 将 belief 表示为 deterministic hidden state 与 stochastic latent 的组合。
 
 ## 代表工作
-- [[RBC]]: 使用或讨论该概念。
+- [[PaperNotes/Multi_Agent_RL/RBC|RBC]]: 使用或讨论该概念。
 
 ## 相关概念
 - [[Multi-Agent Reinforcement Learning]]

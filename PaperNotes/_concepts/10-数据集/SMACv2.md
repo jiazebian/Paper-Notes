@@ -14,7 +14,7 @@ SMAC 的增强版本，引入更强异构性和动态性以提高合作 MARL 评
 3. 本文结果显示 RBC 在 SMACv2 延迟场景中保持第一梯队。
 
 ## 代表工作
-- [[RBC]]: 使用或讨论该概念。
+- [[PaperNotes/Multi_Agent_RL/RBC|RBC]]: 使用或讨论该概念。
 
 ## 相关概念
 - [[Multi-Agent Reinforcement Learning]]

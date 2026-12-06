@@ -14,7 +14,7 @@ aliases: ["回滚重建"]
 3. 是 RBC 区分于普通预测式 delay compensation 的关键。
 
 ## 代表工作
-- [[RBC]]: 使用或讨论该概念。
+- [[PaperNotes/Multi_Agent_RL/RBC|RBC]]: 使用或讨论该概念。
 
 ## 相关概念
 - [[Multi-Agent Reinforcement Learning]]

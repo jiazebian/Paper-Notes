@@ -7,7 +7,7 @@ aliases: [信息价值, VoI, Value-of-Information]
 
 ## 定义
 
-信息价值衡量一条信息对决策质量的边际贡献；在 [[VIL2C]] 中，它被具体定义为消息对动作分布的影响与传输延迟之比。
+信息价值衡量一条信息对决策质量的边际贡献；在 [[PaperNotes/Multi_Agent_RL/VIL2C|VIL2C]] 中，它被具体定义为消息对动作分布的影响与传输延迟之比。
 
 ## 数学形式
 
@@ -23,7 +23,7 @@ $$
 
 ## 代表工作
 
-- [[VIL2C]]：以 VoI 为带宽和功率联合分配目标，主动调整 MARL 消息延迟分布。
+- [[PaperNotes/Multi_Agent_RL/VIL2C|VIL2C]]：以 VoI 为带宽和功率联合分配目标，主动调整 MARL 消息延迟分布。
 
 ## 相关概念
 

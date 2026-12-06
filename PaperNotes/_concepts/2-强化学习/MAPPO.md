@@ -25,7 +25,7 @@ $$
 
 ## 代表工作
 
-- [[VIL2C]]：以 MAPPO 为动作决策主干，交替训练动作网络和通信资源网络。
+- [[PaperNotes/Multi_Agent_RL/VIL2C|VIL2C]]：以 MAPPO 为动作决策主干，交替训练动作网络和通信资源网络。
 
 ## 相关概念
 

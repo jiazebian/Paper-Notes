@@ -36,7 +36,7 @@ $$
 3. 后续可再接连续动作专家提升精度。
 
 ## 代表工作
-- [[Pi05]]: 预训练阶段用 FAST 表示机器人动作。
+- [[PaperNotes/Embodied_AI/Pi05|Pi05]]: 预训练阶段用 FAST 表示机器人动作。
 
 ## 相关概念
 - [[Action Chunking]]

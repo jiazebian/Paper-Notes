@@ -14,7 +14,7 @@ aliases: ["GRU"]
 3. 它为 retroactive rollout 提供时序记忆。
 
 ## 代表工作
-- [[RBC]]: 使用或讨论该概念。
+- [[PaperNotes/Multi_Agent_RL/RBC|RBC]]: 使用或讨论该概念。
 
 ## 相关概念
 - [[Multi-Agent Reinforcement Learning]]

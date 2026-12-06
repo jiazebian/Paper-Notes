@@ -14,7 +14,7 @@ aliases: [Transformer 网络, 注意力模型]
 3. 计算随序列长度的平方增长，需权衡上下文长度和成本。
 
 ## 代表工作
-- [[RDC]]: 用单层 encoder-decoder Transformer 作为观测补偿器，并通常优于 GRU 版本。
+- [[PaperNotes/Multi_Agent_RL/RDC|RDC]]: 用单层 encoder-decoder Transformer 作为观测补偿器，并通常优于 GRU 版本。
 
 ## 相关概念
 - [[Gated Recurrent Unit]]

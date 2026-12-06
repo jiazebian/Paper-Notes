@@ -19,7 +19,7 @@ $$
 3. 在 VLA 中提供视觉语言理解底座。
 
 ## 代表工作
-- [[Pi05]]: 使用 PaliGemma 作为视觉语言主干。
+- [[PaperNotes/Embodied_AI/Pi05|Pi05]]: 使用 PaliGemma 作为视觉语言主干。
 
 ## 相关概念
 - [[Vision-Language-Action Model]]

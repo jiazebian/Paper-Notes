@@ -14,7 +14,7 @@ aliases: ["通信延迟"]
 3. RBC 用 intent reconstruction 和 attention aggregation 缓解。
 
 ## 代表工作
-- [[RBC]]: 使用或讨论该概念。
+- [[PaperNotes/Multi_Agent_RL/RBC|RBC]]: 使用或讨论该概念。
 
 ## 相关概念
 - [[Multi-Agent Reinforcement Learning]]

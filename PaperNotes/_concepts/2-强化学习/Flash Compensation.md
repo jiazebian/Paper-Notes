@@ -14,7 +14,7 @@ aliases: [Flash, 闪式补偿]
 3. 对训练延迟范围与历史长度更敏感。
 
 ## 代表工作
-- [[RDC]]: 提出 Flash 与 Echo 的对照实现。
+- [[PaperNotes/Multi_Agent_RL/RDC|RDC]]: 提出 Flash 与 Echo 的对照实现。
 
 ## 相关概念
 - [[Delay Compensator]]

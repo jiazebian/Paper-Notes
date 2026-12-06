@@ -37,4 +37,4 @@ GLIDE 以 detached 完整潜块为 endpoint/sample MSE 标签，另用 generated
 
 ## 代表工作
 
-- [[GLIDE]]：Eq. 7–16、20、37–41 与 Algorithm 1–2。默认 h=1、K=2，仅当前缺失块生成；Fig. 8–9 的同权重配对诊断表明动作一致率和潜误差改善，Fig. 10 表明 full completion 不一定优于有限 h。
+- [[PaperNotes/Multi_Agent_RL/GLIDE|GLIDE]]：Eq. 7–16、20、37–41 与 Algorithm 1–2。默认 h=1、K=2，仅当前缺失块生成；Fig. 8–9 的同权重配对诊断表明动作一致率和潜误差改善，Fig. 10 表明 full completion 不一定优于有限 h。

@@ -14,7 +14,7 @@ aliases: ["MARL", "多智能体强化学习"]
 3. RBC 将 MARL 中的通信和观察延迟作为核心鲁棒性问题。
 
 ## 代表工作
-- [[RBC]]: 使用或讨论该概念。
+- [[PaperNotes/Multi_Agent_RL/RBC|RBC]]: 使用或讨论该概念。
 
 ## 相关概念
 - [[Multi-Agent Reinforcement Learning]]

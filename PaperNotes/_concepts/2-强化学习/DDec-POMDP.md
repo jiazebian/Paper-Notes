@@ -14,7 +14,7 @@ aliases: ["Delayed Decentralized POMDP"]
 3. 关键延迟变量包括 observation delay 与 communication delay。
 
 ## 代表工作
-- [[RBC]]: 使用或讨论该概念。
+- [[PaperNotes/Multi_Agent_RL/RBC|RBC]]: 使用或讨论该概念。
 
 ## 相关概念
 - [[Multi-Agent Reinforcement Learning]]

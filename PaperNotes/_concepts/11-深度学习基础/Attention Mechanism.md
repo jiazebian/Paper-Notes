@@ -14,7 +14,7 @@ aliases: ["注意力机制"]
 3. 在延迟通信下帮助减少目标冲突和行动不同步。
 
 ## 代表工作
-- [[RBC]]: 使用或讨论该概念。
+- [[PaperNotes/Multi_Agent_RL/RBC|RBC]]: 使用或讨论该概念。
 
 ## 相关概念
 - [[Multi-Agent Reinforcement Learning]]

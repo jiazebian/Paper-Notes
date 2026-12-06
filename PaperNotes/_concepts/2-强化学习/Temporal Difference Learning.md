@@ -16,7 +16,7 @@ $$\mathcal{L}_{TD}=\left(r+\gamma V(s')-V(s)\right)^2$$
 2. 是 Q-learning、QMIX 等值函数方法的基础。
 
 ## 代表工作
-- [[CoDe]]: 总损失中使用基于 $Q_{tot}$ 的标准 TD 损失作为 RL 主目标。
+- [[PaperNotes/Multi_Agent_RL/CoDe|CoDe]]: 总损失中使用基于 $Q_{tot}$ 的标准 TD 损失作为 RL 主目标。
 
 ## 相关概念
 - [[QMIX]]

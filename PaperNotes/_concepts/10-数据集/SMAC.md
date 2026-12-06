@@ -14,7 +14,7 @@ aliases: ["StarCraft Multi-Agent Challenge"]
 3. RBC 在 MMM2、5m_vs_6m、corridor 等任务上评估。
 
 ## 代表工作
-- [[RBC]]: 使用或讨论该概念。
+- [[PaperNotes/Multi_Agent_RL/RBC|RBC]]: 使用或讨论该概念。
 
 ## 相关概念
 - [[Multi-Agent Reinforcement Learning]]

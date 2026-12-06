@@ -14,7 +14,7 @@ aliases: ["信息延迟", "Composite Delay"]
 3. RBC 的主要目标就是补偿 information delay。
 
 ## 代表工作
-- [[RBC]]: 使用或讨论该概念。
+- [[PaperNotes/Multi_Agent_RL/RBC|RBC]]: 使用或讨论该概念。
 
 ## 相关概念
 - [[Multi-Agent Reinforcement Learning]]

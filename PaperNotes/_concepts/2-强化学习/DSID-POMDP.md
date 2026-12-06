@@ -20,7 +20,7 @@ $$
 3. 假设实体对外信息相互独立，故观测可按实体因式分解。
 
 ## 代表工作
-- [[RDC]]: 提出该定义并用于随机观测延迟下的 MARL。
+- [[PaperNotes/Multi_Agent_RL/RDC|RDC]]: 提出该定义并用于随机观测延迟下的 MARL。
 
 ## 相关概念
 - [[Delayed POMDP]]

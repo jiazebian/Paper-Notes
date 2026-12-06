@@ -92,6 +92,8 @@ For an English request (or an explicit request for English), read and follow
 
 #### 数据来源提醒
 
+遵循[论文发现规则](../_shared/paper-discovery.md)。保留本次起止日期与覆盖说明；发现日期未核验时先补核验，不把 HF 推荐时间当论文发表时间。获取来源与正式发表渠道分别记录；未经核实不标注为已发表或顶会录用。
+
 每篇论文的 `source`（hf-daily / hf-trending / arxiv）和 `hf_upvotes` 来自抓取数据，必须保留到输出中。`method_summary` 来自富化数据，用于撰写核心方法描述。
 
 **来源格式规则**（按 source 字段分别显示）：
@@ -101,7 +103,7 @@ For an English request (or an explicit request for English), read and follow
 
 #### 兜底过滤
 
-只评价抓取阶段已选中并富化的论文，数量上限以有效配置 `daily_papers.top_n` 为准。若发现与配置中的任何兴趣均无关，跳过并在末尾注明标题和原因；不为凑数追加候选。不因论文属于 LLM、NLP 或 agent 方向就一概排除。Agent / Jev 的语义分是主题相关性，不是研究质量；只有 Jev 输出的 confidence 反映分布集中程度，也不是正确概率。不要给 Agent 评分编造 Jev 元数据。保留本文基于证据的点评、分流和局限分析。
+只评价抓取阶段已选中并富化的论文；数量上限沿用本次排名报告的 `requested_top_n`（多日模式为单日配置乘实际天数），不再次按单日 `daily_papers.top_n` 截断。旧报告没有该字段时，使用本次已核验的入选数组与父阶段范围，不从旧缓存猜测上限。若发现与配置中的任何兴趣均无关，跳过并在末尾注明标题和原因；不为凑数追加候选。不因论文属于 LLM、NLP 或 agent 方向就一概排除。Agent / Jev 的语义分是主题相关性，不是研究质量；只有 Jev 输出的 confidence 反映分布集中程度，也不是正确概率。不要给 Agent 评分编造 Jev 元数据。保留本文基于证据的点评、分流和局限分析。
 
 #### 铁律：基于事实评价
 

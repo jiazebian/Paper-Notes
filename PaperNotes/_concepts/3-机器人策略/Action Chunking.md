@@ -19,7 +19,7 @@ $$
 3. 常和 diffusion 或 flow matching 动作头结合。
 
 ## 代表工作
-- [[Pi05]]: 用动作块控制双臂移动操作平台。
+- [[PaperNotes/Embodied_AI/Pi05|Pi05]]: 用动作块控制双臂移动操作平台。
 
 ## 相关概念
 - [[Flow Matching]]

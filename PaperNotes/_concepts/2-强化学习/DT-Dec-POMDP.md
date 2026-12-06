@@ -16,7 +16,7 @@ $$\left\langle \mathcal{N},\mathcal{S},\Omega,\mathcal{O},\mathcal{A},\mathcal{R
 2. $\mathcal{D}$ 表示固定或时变通信延迟。
 
 ## 代表工作
-- [[CoDe]]: 用 DT-Dec-POMDP 形式化通信延迟下的 MARL。
+- [[PaperNotes/Multi_Agent_RL/CoDe|CoDe]]: 用 DT-Dec-POMDP 形式化通信延迟下的 MARL。
 
 ## 相关概念
 - [[DDec-POMDP]]

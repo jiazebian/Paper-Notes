@@ -3,84 +3,40 @@ title: "{Title}"
 method_name: "{MethodName}"
 authors: [{Authors}]
 year: {Year}
-venue: {Venue}
-tags: [{tags}]
-zotero_collection: {actual_relative_category}
-image_source: online
-source_version: "{Actual version or not applicable}"
-reading_scope: "{Full text/supplements read and gaps}"
-reading_mode: full
+venue: "{Verified publication or submission status}"
+tags: [{Topics}]
+created: {YYYY-MM-DD}
 language: en
-note_structure: contribution-centered
-created: {date}
+reading_mode: overview
+source: "{URL or file path}"
+source_version: "{Actual version}"
+reading_scope: "{Materials read and gaps}"
 ---
 
-# Paper note: {Title}
+# {Method}: {An accessible statement of the problem or important ideas}
 
-## Research verdict
+<!-- Shared outline: read the selected mode's guide first. Rename, merge or reorder; use full for close reading. Explain operations before new terms and give each sentence one main relationship. Avoid rigor-only disclaimers except for clear limits affecting understanding or use. -->
 
-> **Decision**: {What to learn, whether to reproduce, and why.}
+## Where the problem comes from
 
-- **Actual novelty**: {Verified difference from prior work, with anchors.}
-- **Strongest evidence**: {Result and comparison conditions.}
-- **Key gap and boundary**: {Verified limitations or unchecked items.}
+{Open with a short paragraph directly stating the research object and task, specific subfield or combination of fields and their roles, and overall approach. Identify the research line or existing framework as needed, then explain the concrete situation and prior limitations. Introduce necessary inputs/outputs, model types and foundational component roles progressively, without packing an orientation sentence or reproducing the authors' buildup. Close reading adds necessary task definitions and assumptions where relevant.}
 
-## Metadata
+## Important innovations and how they form a method
 
-{Verified authors, institution, date, actual sources/version and publication status.}
+{Build on the opening's overall approach to develop what the method retains, replaces or adds and explain genuine dependencies, parallel roles or complementarities. Avoid repetition, forcing one central idea or treating comparison baselines as method foundations.}
 
-## Problem and reading guide
+### {Specific innovation}
 
-{Task inputs/outputs, timing, constraints, criteria and gaps. Explain the overall information flow and relationships between contributions. Shared experimental setup may appear here.}
+{Repeat as needed, without a fixed count. Explain difficulty, intuition, mechanism and role in the whole through connected prose. Even overview uses symbol definitions, key equations and concise derivations to explain how key quantities are computed, transformed or constrained and why the intended effects follow. Explain inherited mechanisms when needed; for learning methods, connect to training objectives and relevant parameter updates. Close reading further develops modeling, derivations, implementation rationale and visuals. Place relevant tests locally without routinely attaching ablations or limitations to every innovation. Reconnect to the whole and related innovations; do not fabricate equations for methods without mathematical modeling.}
 
-## Core contributions
+## How the whole method is trained and used
 
-### {Contribution: concrete mechanism or claim}
+{Connect the innovations using earlier notation and equations without repeating derivations. Even overview connects training data, key intermediate quantities, supervision or optimization objectives, relevant parameter updates and inputs/outputs at use time; close reading further develops training and execution details and rationale. For theoretical, empirical or non-training papers, adapt relevant sections to the actual research process and argument.}
 
-<!-- Repeat for actual contributions without prescribing a count. Keep mechanism, math and evidence together. -->
+## What the experiments show
 
-**Core claim**: {Problem addressed, change from prior work, evidence anchors.}
+{Main findings and their support for design ideas, with overall results, comparisons and generalization as needed. Specific tests may appear above. Close reading checks meaningful numbers, comparison conditions and statistics without an unrelated boundary audit. Adapt for papers using other forms of argument.}
 
-#### {Mechanism and necessary components}
+## What to learn from the work
 
-{Each functional module needs subproblem, inputs/time semantics, ordered mechanism steps, outputs/connections, training/inference and assumptions/failure boundaries. Separate module subheadings may help.}
-
-{Place key math where the transformation is explained.}
-
-$$
-{Exact equation; aligned blocks for long expressions}
-$$
-
-{Symbols and sources, term-by-term roles, gradients, and connections back to this mechanism. State why when standalone math is not applicable.}
-
-#### {Diagram and experimental test of this mechanism}
-
-![Figure {N}]({url_or_local_path})
-
-{Select only important visuals or table values that explain this contribution. Use natural prose to connect their elements, observations, support and limitations. Omit repetitive/incidental plots; do not enumerate every figure or require an image for every contribution.}
-
-**Boundary and judgment**: {What the evidence supports and what remains unverified.}
-
-## Training and inference loop
-
-{Connect the contributions: one batch, losses and updates, stop-gradients, shared parameters, deployment paths, costs and error propagation. Reference local equations rather than collecting them again.}
-
-## Limitations and reproducibility
-
-{Cross-contribution limitations, source-anchored inferences, code/resources, details and risks.}
-
-## Related notes and concepts
-
-- [[{PriorWork}]]: {Specific relationship.}
-- [[{Concept}]]: {Role and local explanation.}
-
-## Quick reference and self-test
-
-> [!summary]
-> Problem: {Problem}; contribution: {Mechanism}; evidence: {Result}; boundary: {Limitation}.
-
-1. {Why this contribution?}
-2. {How does its equation implement the mechanism?}
-3. {What does its figure support?}
-4. {Which ablation distinguishes the explanation?}
-5. {When does it fail or require evidence?}
+{Novelty, value and useful design ideas. Omit evaluation if requested. Overview briefly mentions only clear limits affecting understanding or use; close reading explains key validity conditions as needed, with further relevant limits and gaps for especially detailed understanding, critique or reproduction. Avoid routine rigor-only disclaimers. Link existing notes when useful.}

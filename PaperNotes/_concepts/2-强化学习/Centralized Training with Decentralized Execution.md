@@ -14,7 +14,7 @@ aliases: [CTDE, 集中训练分散执行]
 3. 常见于 QMIX、MADDPG 等方法。
 
 ## 代表工作
-- [[RDC]]: 以无延迟全局状态训练 delay-reconciled critic。
+- [[PaperNotes/Multi_Agent_RL/RDC|RDC]]: 以无延迟全局状态训练 delay-reconciled critic。
 
 ## 相关概念
 - [[Multi-Agent Reinforcement Learning]]

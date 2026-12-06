@@ -23,7 +23,7 @@ $$
 
 ## 代表工作
 
-- [[VIL2C]]：把熵停止条件与高 VoI 消息优先到达相结合。
+- [[PaperNotes/Multi_Agent_RL/VIL2C|VIL2C]]：把熵停止条件与高 VoI 消息优先到达相结合。
 
 ## 相关概念
 

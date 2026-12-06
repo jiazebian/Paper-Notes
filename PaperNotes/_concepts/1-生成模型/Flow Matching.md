@@ -19,8 +19,8 @@ $$
 3. 在机器人策略里常作为动作专家。
 
 ## 代表工作
-- [[Pi05]]: 后训练阶段使用 flow matching action expert。
-- [[GLIDE]]：Sec. 4.1、Eq. 13–15、Appendix B.2 使用干净终点 F 参数化条件流，在潜空间补偿延迟观测；不是生成动作本身。默认 K=2，单块采样后另一次 signal=1 特征读取。
+- [[PaperNotes/Embodied_AI/Pi05|Pi05]]: 后训练阶段使用 flow matching action expert。
+- [[PaperNotes/Multi_Agent_RL/GLIDE|GLIDE]]：Sec. 4.1、Eq. 13–15、Appendix B.2 使用干净终点 F 参数化条件流，在潜空间补偿延迟观测；不是生成动作本身。默认 K=2，单块采样后另一次 signal=1 特征读取。
 
 ## 输入与输出
 

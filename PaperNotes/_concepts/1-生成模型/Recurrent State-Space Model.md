@@ -15,7 +15,7 @@ aliases: ["RSSM", "循环状态空间模型"]
 
 ## 代表工作
 - [[RLDelayedObservations|DelayedDreamer]]: 使用 Dreamer RSSM 在 latent space 中处理延迟观测。
-- [[RBC]]: 使用或讨论该概念。
+- [[PaperNotes/Multi_Agent_RL/RBC|RBC]]: 使用或讨论该概念。
 
 ## 相关概念
 - [[Multi-Agent Reinforcement Learning]]

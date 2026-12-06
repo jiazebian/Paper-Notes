@@ -4,10 +4,13 @@ English workflow for [daily-papers](SKILL.md). Read the [runtime](../_shared/age
 
 One request runs the complete pipeline:
 
+Read the [discovery policy](../_shared/paper-discovery.en.md). This entry point covers updates within the past calendar month. Route research-direction exploration, literature surveys and longer windows to [literature-survey](../literature-survey/SKILL.md), not a year-sized `--days`. Establish scope before choosing a topic.
+
 - `Recommend today's papers` → today.
 - `Recommend papers from the past three days` / `last 3 days` → 3 days.
 - `What papers should I read from the past week?` / `this week's papers` → 7 days.
 - `Papers from the past two weeks` → 14 days.
+- `Past month` → resolve calendar-month boundaries in the user's timezone, passing the actual day count and end date.
 
 1. Resolve the requested time range. If unspecified, use today.
 2. Invoke [daily-papers-fetch](../daily-papers-fetch/SKILL.md), passing the range and `OUTPUT_LANGUAGE`.
@@ -16,5 +19,7 @@ One request runs the complete pipeline:
 5. Report the recommendation path, completed paper-note count, and whether indexes were refreshed, in English.
 
 Only advance after the preceding stage's expected artifacts exist and validate. On failure, preserve completed work and report the failed stage. Do not ask the user to manually invoke all three stages. If only one stage is requested, run that stage alone.
+
+Carry actual dates, date semantics, coverage limitations and the current ranking report's `requested_top_n` through review and notes. Do not reapply the single-day cap downstream.
 
 This skill does not schedule itself. If scheduling is requested, use the host's supported scheduler and this whole-pipeline entry point, with the requested language and scope preserved.

@@ -14,7 +14,7 @@ aliases: ["VAE", "变分自编码器"]
 3. KL 损失用于对齐 posterior 与 history-only projector。
 
 ## 代表工作
-- [[RBC]]: 使用或讨论该概念。
+- [[PaperNotes/Multi_Agent_RL/RBC|RBC]]: 使用或讨论该概念。
 
 ## 相关概念
 - [[Multi-Agent Reinforcement Learning]]

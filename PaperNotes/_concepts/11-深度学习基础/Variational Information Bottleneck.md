@@ -14,7 +14,7 @@ aliases: ["VIB", "变分信息瓶颈"]
 3. 目标是让 intent 与未来行动高度相关。
 
 ## 代表工作
-- [[RBC]]: 使用或讨论该概念。
+- [[PaperNotes/Multi_Agent_RL/RBC|RBC]]: 使用或讨论该概念。
 
 ## 相关概念
 - [[Multi-Agent Reinforcement Learning]]

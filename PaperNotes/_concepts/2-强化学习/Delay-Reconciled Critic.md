@@ -14,7 +14,7 @@ aliases: [延迟对齐评论家, Delay-Reconciled Training]
 3. 不替代观测补偿，通常需与补偿器和 actor 训练协同。
 
 ## 代表工作
-- [[RDC]]: 将其作为四个核心模块之一。
+- [[PaperNotes/Multi_Agent_RL/RDC|RDC]]: 将其作为四个核心模块之一。
 
 ## 相关概念
 - [[Observation Delay]]

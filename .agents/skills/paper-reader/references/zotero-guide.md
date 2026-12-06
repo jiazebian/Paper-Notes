@@ -64,6 +64,8 @@ def get_collection_path(collection_id):
 
 ## Zotero 分类操作
 
+以下操作用于用户明确要求调整 Zotero 分类的任务；普通论文阅读只查询并复用现有分类。
+
 ```bash
 # 查看论文当前分类
 python3 assets/zotero_helper.py info {item_id}

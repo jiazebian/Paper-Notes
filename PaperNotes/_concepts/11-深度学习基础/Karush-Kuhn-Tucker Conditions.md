@@ -26,7 +26,7 @@ $$
 
 ## 代表工作
 
-- [[VIL2C]]：用 KKT 条件分析 VoI 感知带宽和功率分配。
+- [[PaperNotes/Multi_Agent_RL/VIL2C|VIL2C]]：用 KKT 条件分析 VoI 感知带宽和功率分配。
 
 ## 相关概念
 

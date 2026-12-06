@@ -53,13 +53,17 @@ For an English request (or an explicit request for English), read and follow
 
 ## 解析天数
 
+先执行[论文发现规则](../_shared/paper-discovery.md)的分流、时间核验与覆盖要求。专题调研或超过近一个月的请求转 [literature-survey](../literature-survey/SKILL.md)，不要直接调用长期 `--days`。本脚本不支持正式期刊检索。
+
 从用户输入中解析 `--days N` 参数。匹配规则：
 - "过去一周"、"最近7天"、"一周的论文" → `--days 7`
 - "过去3天"、"最近三天"、"抓3天" → `--days 3`
 - "过去两周" → `--days 14`
+- "近一个月" → 按日历月计算起止日，再换算为包含两端的 `--days N`
 - 无特殊指定 / "跑一下论文抓取" → 不加 `--days`（默认当天）
 
 将解析出的天数存为变量 `DAYS_ARG`，在后续脚本调用中使用。
+同时记录截止日，通过 `--date YYYY-MM-DD` 显式传入；不依赖执行机器的日期与时区。
 
 ## 配置来源
 
@@ -80,6 +84,8 @@ python3 ../daily-papers/fetch_and_score.py --ranker agent --output "{TEMP_DIR}/d
 ```
 
 多天时加 `--days N`。输出是 `status=awaiting_agent` 的**候选请求对象**，不是最终推荐数组。检查本次运行退出码和输出；读取其中的 `run_id`、`research_interests`、`criteria`、`requested_top_n`、`min_score` 和所有 `candidates`。
+
+评分前按共享规则核验所有来源的论文日期；有剔除或补充时先重建本次请求及 `run_id`，再评分。近月范围补做带主题词与日期约束的 arXiv 检索；脚本上限可能截断整个时间段，无法补全时必须报告部分召回。当前脚本的关键词硬排除、热度加分和候选截取可能漏文，不把候选池称为全部相关论文。
 
 **当前主 Agent 自己评分**，不要要求用户逐篇打分，不另起付费模型 API，不用关键词顺序冒充语义判断：
 
@@ -118,6 +124,8 @@ python3 ../daily-papers/fetch_and_score.py --ranker keyword --output "{TEMP_DIR}
 ```
 
 这两种模式直接输出最终论文数组。Jev 保留 `keyword_score`、`jev.score`、概率和 confidence，并把真实请求/结果及 API usage 写入 `daily_papers_ranking.json`；关键词模式标为 `backend=keyword`。不要把 Agent 评分标为 Jev，也不要将历史 Jev 基准套用于当前默认模式。
+
+`jev` / `keyword` 的直接输出也必须做相同的日期核验。剔除后保留原始排名报告，另记录剔除条目、理由和最终数量；不伪称已重新排名。若需补充或重新排名，重新运行对应模式并记录实际执行过程。
 
 **进入富化前**：检查最终命令成功、`daily_papers_selected.json` 是本次运行的有效 JSON 数组，且报告 `status=complete`。Agent 模式报告的 `run_id` 必须匹配本次候选请求。`awaiting_agent`、旧文件或部分评分都不能作为完成证据。零篇入选时报告原因，不为凑数追加论文。日志走 stderr，使用 `--output` 直接写 UTF-8，避免重定向编码问题。
 
@@ -159,6 +167,7 @@ python3 ../daily-papers/enrich_papers.py "{TEMP_DIR}/daily_papers_selected.json"
 完成后检查 `{TEMP_DIR}/daily_papers_enriched.json` 存在且包含有效 JSON 数组。告知用户：
 - 抓取了多少篇论文
 - 富化成功多少篇
+- 实际起止日期、日期核验结果、补充检索范围和覆盖限制；向后续阶段传递本次 `requested_top_n`，不将配置的单日上限再次用于多日结果
 - 总入口调用时自动继续点评；用户单独调用本阶段时，提示下一步：`跑一下论文点评`
 
 ## 注意事项

@@ -16,7 +16,7 @@ aliases: [Hallway benchmark, Hallway]
 2. 适合观察意图表示是否反映未来左右移动趋势。
 
 ## 代表工作
-- [[CoDe]]: 用 Hallway 可视化 learned intent，并验证通信协作效果。
+- [[PaperNotes/Multi_Agent_RL/CoDe|CoDe]]: 用 Hallway 可视化 learned intent，并验证通信协作效果。
 
 ## 相关概念
 - [[Multi-Agent Reinforcement Learning]]

@@ -23,7 +23,7 @@ $$
 
 ## 代表工作
 
-- [[VIL2C]]：依据消息 VoI 联合分配 MARL agent 的带宽和功率。
+- [[PaperNotes/Multi_Agent_RL/VIL2C|VIL2C]]：依据消息 VoI 联合分配 MARL agent 的带宽和功率。
 
 ## 相关概念
 

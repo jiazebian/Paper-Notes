@@ -16,7 +16,7 @@ $$z=\mu+\sigma\odot\epsilon,\quad \epsilon\sim\mathcal{N}(0,I)$$
 2. 允许梯度流过分布参数 $\mu,\sigma$。
 
 ## 代表工作
-- [[CoDe]]: 从意图分布 $\mathcal{N}(\mu_i^t,\delta_i^t)$ 采样可训练意图向量。
+- [[PaperNotes/Multi_Agent_RL/CoDe|CoDe]]: 从意图分布 $\mathcal{N}(\mu_i^t,\delta_i^t)$ 采样可训练意图向量。
 
 ## 相关概念
 - [[Variational Autoencoder]]

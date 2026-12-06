@@ -14,8 +14,8 @@ aliases: [延迟补偿器, Observation Compensator]
 3. 在策略在线更新时同步训练以适应数据分布变化。
 
 ## 代表工作
-- [[RDC]]: 用 Flash 与 Echo 两种模式重建实体级异步延迟观测。
-- [[GLIDE]]：以 timely replay 与合成 mask 学动作条件 latent completion，默认只生成当前缺失块；Sec. 4、Appendix B–C，具体机制见下述补充。
+- [[PaperNotes/Multi_Agent_RL/RDC|RDC]]: 用 Flash 与 Echo 两种模式重建实体级异步延迟观测。
+- [[PaperNotes/Multi_Agent_RL/GLIDE|GLIDE]]：以 timely replay 与合成 mask 学动作条件 latent completion，默认只生成当前缺失块；Sec. 4、Appendix B–C，具体机制见下述补充。
 
 ## 输入与输出
 

@@ -15,7 +15,7 @@ aliases: ["观察延迟"]
 
 ## 代表工作
 - [[RLDelayedObservations|DelayedDreamer]]: 使用 world model latent state 和 action buffer 处理延迟观测。
-- [[RBC]]: 使用或讨论该概念。
+- [[PaperNotes/Multi_Agent_RL/RBC|RBC]]: 使用或讨论该概念。
 
 ## 相关概念
 - [[Multi-Agent Reinforcement Learning]]

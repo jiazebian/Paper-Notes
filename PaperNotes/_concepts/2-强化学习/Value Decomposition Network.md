@@ -20,7 +20,7 @@ $$
 3. 表达能力弱于带单调 mixing network 的 [[QMIX]]。
 
 ## 代表工作
-- [[RDC]]: 以 FT-VDN 验证框架不依赖 actor-critic。
+- [[PaperNotes/Multi_Agent_RL/RDC|RDC]]: 以 FT-VDN 验证框架不依赖 actor-critic。
 
 ## 相关概念
 - [[QMIX]]

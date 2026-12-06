@@ -14,7 +14,7 @@ aliases: ["Kullback-Leibler Divergence", "KL散度"]
 3. KL 项决定了 latent 与 intent 的概率建模质量。
 
 ## 代表工作
-- [[RBC]]: 使用或讨论该概念。
+- [[PaperNotes/Multi_Agent_RL/RBC|RBC]]: 使用或讨论该概念。
 
 ## 相关概念
 - [[Multi-Agent Reinforcement Learning]]

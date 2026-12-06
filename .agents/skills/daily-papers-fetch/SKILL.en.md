@@ -2,6 +2,8 @@
 
 Stage 1. Read the [runtime](../_shared/agent-runtime.en.md) and [language rules](../_shared/language.md). Announce the current date and requested range in English.
 
+Follow the [discovery policy](../_shared/paper-discovery.en.md). Route topic surveys and windows beyond the past calendar month to [literature-survey](../literature-survey/SKILL.md), rather than using long-range `--days`. The script does not search journals.
+
 Run `python3 ../_shared/user_config.py`. Use the effective `daily_papers` keywords, negative keywords, domain boosts, arXiv categories, research interests, ranking settings, minimum score, and `top_n` from the project configuration. Resolve the shared temporary directory.
 
 ## Fetch and rank
@@ -10,6 +12,8 @@ Resolve `daily_papers.ranking.backend` from effective configuration; new install
 
 Interpret `today` as the default; `past/last N days` as `--days N`; `three days` as 3; `past week` / `this week` as 7; `past two weeks` as 14. Pass a range already resolved by the parent. The fetcher recalls papers from Hugging Face/arXiv, scores keywords, and deduplicates by ID/history. Use the effective candidate_pool_size and top_n per day, scaling with days. Do not pad a short list.
 
+For a month, resolve calendar-month boundaries and convert to an inclusive day count. Always pass `--date YYYY-MM-DD` using the user's timezone and client date rather than relying on the machine clock.
+
 ### Default: score in the current agent session
 
 ```bash
@@ -17,6 +21,8 @@ python3 ../daily-papers/fetch_and_score.py --ranker agent --output "{TEMP_DIR}/d
 ```
 
 Add `--days N` for multi-day requests. Require a successful command and a fresh request object with `status=awaiting_agent`. This is **not** a selected-paper array. Read its `run_id`, research interests, rubric, requested top-N, minimum score, and every candidate.
+
+Before scoring verify dates for all sources. If candidates change, rebuild the request with a fresh run ID and indices before scoring. Supplement monthly recall with topic/date arXiv queries; disclose incomplete coverage when the fetcher's cap cannot be overcome. Keyword exclusions, popularity boosts and shortlist truncation can omit relevant work; the candidate pool is not the full literature.
 
 **The current host agent performs the scoring**, without asking the user to score papers or making a separate model API call:
 
@@ -54,6 +60,8 @@ python3 ../daily-papers/fetch_and_score.py --ranker keyword --output "{TEMP_DIR}
 
 Both modes produce a selected-paper array directly. Jev preserves scores, distributions, confidence, and real API usage in `daily_papers_ranking.json`; keyword mode identifies itself as `backend=keyword`. Jev confidence is distribution concentration, not correctness probability. Do not label host-agent scoring as Jev or apply historical Jev benchmark numbers to the default mode.
 
+Apply the same date checks to direct Jev/keyword output. Preserve the original ranking report and separately record exclusions, reasons and final counts. Do not claim reranking unless that mode actually runs again; additional candidates require a new documented ranking run.
+
 Before enrichment, require a successful final command, a fresh selected JSON array, and a report with `status=complete`. For agent mode, verify its `run_id` matches the current request. A pending request, partial scores, or stale selected file cannot prove completion. If no papers qualify, report that without adding unrelated papers. Logs go to stderr; `--output` writes UTF-8 without shell redirection.
 
 ## Enrich selected papers
@@ -65,5 +73,7 @@ python3 ../daily-papers/enrich_papers.py "{TEMP_DIR}/daily_papers_selected.json"
 Supply both input and output paths. The script fetches HTML/PDF concurrently and adds `figure_url`, `authors`, `affiliations`, `section_headers`, `captions`, `has_real_world`, `method_names`, and `method_summary`. It prefers PDF affiliations, then HTML, abstract-page metadata, and original data. Keep source metadata in its original language and preserve all schema keys.
 
 Verify a fresh valid enriched JSON array. Report fetched and enriched counts. Continue to review when invoked by the whole pipeline; for a standalone fetch, suggest `Review the fetched papers`.
+
+Report actual dates, date verification, supplementary searches and coverage limitations. Pass this run's `requested_top_n` downstream rather than reapplying the configured single-day cap.
 
 No subagent or Git action is needed. If arXiv fails, the script can use Hugging Face alone; report reduced coverage. Weekend runs may rely on Trending because daily feeds are sparse.

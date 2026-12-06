@@ -14,7 +14,7 @@ aliases: ["Centralized Training Decentralized Execution", "集中训练去中心
 3. 执行阶段每个 agent 使用本地 belief 与聚合 intent 选动作。
 
 ## 代表工作
-- [[RBC]]: 使用或讨论该概念。
+- [[PaperNotes/Multi_Agent_RL/RBC|RBC]]: 使用或讨论该概念。
 
 ## 相关概念
 - [[Multi-Agent Reinforcement Learning]]

@@ -1,9 +1,9 @@
 ---
 name: daily-papers-notes
 description: |
-  Generate full notes for must-read recommendations, maintain concepts, and backfill links. English triggers: "generate paper notes", "batch paper notes". This is pipeline stage 3.
+  Generate close-reading notes for must-read recommendations and backfill links. English triggers: "generate paper notes", "batch paper notes". This is pipeline stage 3.
 
-  论文笔记生成（3 步流水线的第 3 步）。补充概念库，为推荐论文生成完整笔记，
+  论文笔记生成（3 步流水线的第 3 步）。为推荐论文生成精读笔记，
   链接回填到推荐文件；目录页默认自动刷新，git 自动化默认关闭。
 
   触发词："批量笔记"、"跑一下论文笔记"
@@ -20,7 +20,7 @@ description: |
 
 # 论文笔记批量编排
 
-本 skill 只负责编排，不定义第二套论文笔记模板。论文正文、概念维护和质量标准统一由
+本 skill 只负责编排，不定义第二套论文笔记模板。论文正文和阅读质量统一由
 `paper-reader` 负责。
 
 ## Step 0: 读取共享配置
@@ -53,31 +53,16 @@ description: |
 1. 读取推荐文件的分流表，只选择“必读”论文；“值得看”和“可跳过”不自动生成。
 2. 从标题和富化数据的 `method_names` 提取方法名。
 3. 扫描 `{NOTES_PATH}`，按方法名和 arXiv ID 匹配已有笔记，跳过 `{CONCEPTS_PATH}`。
-4. 不以“文件存在”作为完成依据，必须运行统一质量校验。
+4. 不以“文件存在”作为完成依据，核对身份、阅读范围和实际解释深度。
 
 ## Step 2: 生成或修复笔记
 
 对每篇必读论文依次处理：
 
-1. 已有笔记先运行：
-
-   ```bash
-   python ../paper-reader/scripts/validate_note_depth.py "{笔记完整路径}"
-   ```
-
-2. 校验通过才可复用。校验失败时，把错误项传给 `paper-reader` 补写；补写后再次校验。
-3. 补写仍失败时，重新对照全文定位缺项；保留已有有效内容和用户批注，不以整篇覆盖替代修复；不可得内容明确记录并报告未完成。
-4. 没有笔记时，使用 arXiv 链接或本地 PDF 调用 `paper-reader`，并显式要求：
-
-   ```text
-   生成完整精读笔记。严格遵循 paper-reader/assets/paper-note-template.md 和
-   paper-reader/references/quality-standards.md。按核心创新点串联文字、公式、图表及验证证据，
-   不拆成独立的机制/公式/图表章节。主笔记必须自洽；逐一解释所有核心模块，
-   不能用概念链接代替正文；只选重点图表解释创新与证据，不生成覆盖清单，不逐图登记或解读。
-   当前为批量模式，暂缓每篇笔记后的 MOC 和 Git 操作，由外层统一处理。
-   ```
-
-5. 每篇生成后立即运行相同校验器。不合格就按错误项补写或重新生成。
+1. 已有笔记先核对来源、阅读范围和精读深度；按 paper-reader 的建议人工检查准确性与叙事连贯性。可选运行基础文件检查器，但通过不代表精读完成。
+2. 需要修复时把实际缺项传给 paper-reader，保留有效内容和用户批注；材料不可得时明确报告。
+3. 新笔记使用实际 arXiv 链接或 PDF，显式要求精读；模板仅作参考，按论文特点自主组织问题、思想、方法与证据，避免逐项填表。
+4. 每篇写后核对来源、关键公式/数字、阅读深度与解释衔接，读回确认保存。暂缓单篇 MOC/Git，由外层统一处理。
 
 > **铁律**：所有“必读”论文都要处理。上下文不足时保存已完成结果，明确报告剩余数量，
 > 不得默默跳过，也不得自行写简化版笔记绕过 `paper-reader`。
@@ -139,7 +124,7 @@ Git 遵循有效配置与已有授权。用 `git -C "{VAULT_PATH}" rev-parse --s
 
 ## 约束
 
-- 不预先为整份推荐列表批量创建概念；概念只在实际阅读论文时由 `paper-reader` 创建或补全。
+- 默认复用已有概念，不预先批量创建概念；用户要求维护时再单独处理。
 - 不复制 `paper-reader` 的模板、章节名、行数阈值或图表规范。
-- 不用行数作为质量代理，以统一校验器和人工证据检查为准。
+- 不用行数或固定结构作为质量代理；人工核对事实、解释深度与叙事，文件检查器仅作辅助。
 - 不在批量过程中逐篇刷新 MOC 或逐篇提交 Git。

@@ -16,7 +16,7 @@ aliases: [GRF, Google Research Football]
 2. 可用于验证通信机制是否提升团队动作协调。
 
 ## 代表工作
-- [[CoDe]]: 在 GRF 的零延迟通信设置中验证意图通信效果。
+- [[PaperNotes/Multi_Agent_RL/CoDe|CoDe]]: 在 GRF 的零延迟通信设置中验证意图通信效果。
 
 ## 相关概念
 - [[Multi-Agent Reinforcement Learning]]

@@ -20,7 +20,7 @@ $$
 3. 常与强化学习目标联合优化。
 
 ## 代表工作
-- [[RDC]]: 以低延迟教师指导补偿观测下的学生 actor 与 critic。
+- [[PaperNotes/Multi_Agent_RL/RDC|RDC]]: 以低延迟教师指导补偿观测下的学生 actor 与 critic。
 
 ## 相关概念
 - [[Delay Compensator]]

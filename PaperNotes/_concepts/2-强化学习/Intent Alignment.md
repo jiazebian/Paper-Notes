@@ -16,7 +16,7 @@ $$\alpha_{i,j}=\mathrm{softmax}_j\left(\frac{e_iW^Q(e_jW^K)^\top}{\sqrt{d_k}}\ri
 2. 解决的是消息是否与当前协作目标相关的问题。
 
 ## 代表工作
-- [[CoDe]]: 将意图对齐作为异步消息融合的第一层筛选。
+- [[PaperNotes/Multi_Agent_RL/CoDe|CoDe]]: 将意图对齐作为异步消息融合的第一层筛选。
 
 ## 相关概念
 - [[Attention Mechanism]]

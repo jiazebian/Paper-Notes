@@ -1,7 +1,7 @@
 ---
 name: daily-papers
 description: |
-  Recommend today’s papers or papers from the past N days/week; run discovery, review, and priority-paper notes. English triggers: "recommend papers", "daily papers", "papers from the past week".
+  Recommend recent papers within the past month; run discovery, review, and priority-paper notes. Use literature-survey for research-direction exploration or longer literature surveys.
 
   每日论文推荐的一句话总入口。用户说“今日论文推荐”“过去3天论文推荐”“过去一周论文推荐”
   “最近3天论文”“看看这周有啥论文”时使用。
@@ -30,10 +30,13 @@ For an English request (or an explicit request for English), read and follow
 
 ## 执行原则
 
+先读取[论文发现规则](../_shared/paper-discovery.md)。本入口用于近一个月追新；“文献调研／寻找科研方向”或更长时间范围转 [literature-survey](../literature-survey/SKILL.md)，不把 `--days` 放大为一年。未确定主题时先探索范围，不替用户定题。
+
 1. 先识别时间范围：
    - `今日论文推荐`、`每日推荐`、`今日论文` -> 当天
    - `过去3天论文推荐`、`最近3天论文` -> 3 天
    - `过去一周论文推荐`、`看看这周有啥论文` -> 7 天
+   - `近一个月` -> 按用户时区与日历月计算起止日期；传入实际天数及截止日
 2. 执行 [daily-papers-fetch](../daily-papers-fetch/SKILL.md)，传入时间范围。
 3. 第 1 步完成后，执行 [daily-papers-review](../daily-papers-review/SKILL.md)。
 4. 第 2 步完成后，执行 [daily-papers-notes](../daily-papers-notes/SKILL.md)。
@@ -45,6 +48,7 @@ For an English request (or an explicit request for English), read and follow
 ## 重要约束
 
 - 只有当前阶段的预期文件已生成且检查通过，才进入下一阶段。发生失败时记录阶段和原因，保留已完成产物。
+- 传递实际起止日期、日期口径、覆盖限制和本次排名报告的 `requested_top_n`。点评和笔记阶段沿用同一运行的数量规则，不重新应用单日上限。
 - 不要先要求用户手动跑 `跑一下论文抓取 / 点评 / 笔记`。
 - 这 3 句是内部流水线和调试入口，不是首页主交互。
 - 如果用户明确只想跑其中一步，再交给对应 skill。

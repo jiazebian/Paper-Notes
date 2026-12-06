@@ -2,6 +2,8 @@
 
 Stage 2. Read the [runtime](../_shared/agent-runtime.en.md) and [language rules](../_shared/language.md), load effective configuration, and announce the date in English. Require `{TEMP_DIR}/daily_papers_enriched.json`; if missing, explain that fetching must run first.
 
+Follow the [discovery policy](../_shared/paper-discovery.en.md). Preserve actual dates and coverage limitations; resolve missing date checks before presenting results. HF recommendation dates are not publication dates. Distinguish discovery source from publication venue and do not assert publication/acceptance without verification.
+
 ## Scan existing knowledge
 
 Scan `NOTES_PATH` and concept subdirectories. Skip internal underscore folders except the existing unfiled paper folder. Match enriched method names and title acronyms to note filenames case-insensitively; also check existing aliases before creating a translated concept. Record `has_existing_note` and the actual `existing_note_name` without `.md`.
@@ -11,6 +13,8 @@ Scan `NOTES_PATH` and concept subdirectories. Skip internal underscore folders e
 The host agent writes the commentary. Be a sharp, well-informed research colleague: specific praise, specific criticism, clear priorities, no hype. Use effective `daily_papers.research_interests`; default topic examples are not a whitelist.
 
 Review only selected, enriched papers. Skip a paper unrelated to every configured interest and list its title and reason at the end. Do not exclude a paper just because it concerns LLMs, NLP, or agents. Do not pad the recommendation count.
+
+Use the current ranking report's `requested_top_n` (single-day configuration multiplied by days for multi-day runs). Do not truncate again to the single-day cap. For older reports lacking that field, use the verified selected array and parent run scope, not stale cached settings.
 
 Preserve each paper's source and upvotes: `hf-daily` → `📰 HF Daily, ⬆️ N`; `hf-trending` → `🔥 HF Trending, ⬆️ N`; `arxiv` → `📄 arXiv keyword search` with no invented upvotes.
 

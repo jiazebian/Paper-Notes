@@ -15,7 +15,7 @@ agent 无法直接观测完整环境状态，只能基于局部观测和历史�
 
 ## 代表工作
 - [[RLDelayedObservations|DelayedDreamer]]: 将观测延迟建模为结构化 POMDP，并通过 world model 转换到 latent delayed MDP。
-- [[RBC]]: 使用或讨论该概念。
+- [[PaperNotes/Multi_Agent_RL/RBC|RBC]]: 使用或讨论该概念。
 
 ## 相关概念
 - [[Belief State]]

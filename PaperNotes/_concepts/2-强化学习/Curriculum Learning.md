@@ -14,7 +14,7 @@ aliases: [课程学习, Curriculum]
 3. 调度应最终收敛到真实部署条件。
 
 ## 代表工作
-- [[RDC]]: 从无延迟真值输入线性退火至补偿观测输入。
+- [[PaperNotes/Multi_Agent_RL/RDC|RDC]]: 从无延迟真值输入线性退火至补偿观测输入。
 
 ## 相关概念
 - [[Policy Knowledge Distillation]]

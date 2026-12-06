@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-06",
+  "window_start": "2024-11-05",
+  "window_end": "2026-11-06",
+  "task": "Replace D5 and D7 with flow-matching reinforcement-learning decision policies",
+  "selected": [
+    {
+      "id": "D5",
+      "title": "ReinFlow: Fine-tuning Flow Matching Policy with Online Reinforcement Learning",
+      "source": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/98d6f928497d9eaad9f320fb2db3040d-Abstract-Conference.html",
+      "pdf": "papers/direction_2/ReinFlow_NeurIPS2025.pdf",
+      "version": "正式会议版 PDF"
+    },
+    {
+      "id": "D7",
+      "title": "RFS: Reinforcement learning with Residual flow steering for dexterous manipulation",
+      "source": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/e5681277af35789f6c9dfcaf83047aec-Abstract-Conference.html",
+      "pdf": "papers/direction_2/RFS_ICLR2026.pdf",
+      "version": "正式会议版 PDF"
+    }
+  ],
+  "queries": [
+    "\"ReinFlow\" \"flow matching\" reinforcement learning conference",
+    "\"flow matching\" \"reinforcement learning\" \"VLA\" 2026",
+    "\"flow matching\" \"reinforcement learning\" \"ICLR 2026\" policy",
+    "\"flow matching\" \"reinforcement learning\" \"VLA\" \"Transactions\"",
+    "\"Reinforcement Learning with Residual Flow Steering for Dexterous Manipulation\"",
+    "\"Residual Flow Steering\" site:proceedings.iclr.cc",
+    "\"Online RL Fine-tuning for Flow-based Vision-Language-Action Models\" conference accepted"
+  ],
+  "removed_from_selection": [
+    {
+      "previous_id": "D5",
+      "title": "Trust-Region Diffusion Policies for Massively Parallel On-Policy RL",
+      "file": "papers/direction_2/TruDi_ICML2026.pdf"
+    },
+    {
+      "previous_id": "D7",
+      "title": "Uncertainty-aware Preference Alignment for Diffusion Policies",
+      "file": "papers/direction_2/Diff-UAPA_NeurIPS2025.pdf"
+    }
+  ],
+  "other_candidates": [
+    {
+      "title": "Flow Q-Learning; Flow Matching Policy Gradients; PolicyFlow",
+      "decision": "Already covered in direction 3"
+    },
+    {
+      "title": "Guided Flow Policy",
+      "source": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/33f131b806a93d376cf0ce1a456464bb-Abstract-Conference.html",
+      "decision": "Abstract screened; chose complementary direct-update and frozen-modulation methods"
+    },
+    {
+      "title": "πRL",
+      "source": "https://arxiv.org/abs/2510.25889",
+      "version": "arXiv v3, 2026-01-29",
+      "decision": "VLA extension link; abstract and author documentation checked, not included in seven formal papers"
+    }
+  ],
+  "reading_scope": {
+    "ReinFlow": "Formal PDF §§3–6, Algorithms 1–2, Eqs 6–9, deployment in §4.3, Appendix D.1 Table 2",
+    "RFS": "Formal PDF §§3–5, Eqs 3 and 8–11, Figures 1–2 and 5–6, Tables 1–2"
+  },
+  "work_cache": "C:\\Users\\Jacob\\tmp\\flow_rl_replacements_2026-11-06"
+}

@@ -11,10 +11,10 @@ aliases: ["RBC"]
 ## 核心要点
 1. 核心思想是信息迟到后回到生成时刻修正 latent trajectory。
 2. 包含 Variational Encoder、Retroactive Cell、Retroactive Reconstruction 和 Intent Inference。
-3. 代表工作是 [[RBC]]。
+3. 代表工作是 [[PaperNotes/Multi_Agent_RL/RBC|RBC]]。
 
 ## 代表工作
-- [[RBC]]: 使用或讨论该概念。
+- [[PaperNotes/Multi_Agent_RL/RBC|RBC]]: 使用或讨论该概念。
 
 ## 相关概念
 - [[Multi-Agent Reinforcement Learning]]

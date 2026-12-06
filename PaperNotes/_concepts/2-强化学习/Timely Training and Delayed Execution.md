@@ -36,4 +36,4 @@ $$
 
 ## 代表工作
 
-- [[GLIDE]]：Sec. 3.1、Eq. 1–3、Fig. 13 定义及时采集与延迟执行；随机 mask 只在更新端使用。Appendix A/C.1 额外假设当前 legal-action mask、时间戳及有界延迟，本文笔记已明确这些接口边界。
+- [[PaperNotes/Multi_Agent_RL/GLIDE|GLIDE]]：Sec. 3.1、Eq. 1–3、Fig. 13 定义及时采集与延迟执行；随机 mask 只在更新端使用。Appendix A/C.1 额外假设当前 legal-action mask、时间戳及有界延迟，本文笔记已明确这些接口边界。

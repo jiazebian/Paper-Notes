@@ -14,8 +14,8 @@ aliases: ["Q-MIX"]
 3. 本文将 QMIX 作为无显式通信的基础 baseline 之一。
 
 ## 代表工作
-- [[RBC]]: 使用或讨论该概念。
-- [[GLIDE]]：Appendix B.1、Eq. 33–35 将潜空间补偿后的本地 feature 接入 Q head，训练 mixer 读取及时全局状态，执行只做本地合法 greedy action；Table 1 为主要合作任务对比。
+- [[PaperNotes/Multi_Agent_RL/RBC|RBC]]: 使用或讨论该概念。
+- [[PaperNotes/Multi_Agent_RL/GLIDE|GLIDE]]：Appendix B.1、Eq. 33–35 将潜空间补偿后的本地 feature 接入 Q head，训练 mixer 读取及时全局状态，执行只做本地合法 greedy action；Table 1 为主要合作任务对比。
 
 ## 输入与输出
 

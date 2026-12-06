@@ -36,4 +36,4 @@ W_enc=1 去掉 tokenizer 的时间聚合，但不等于去掉 generator 自己�
 
 ## 代表工作
 
-- [[GLIDE]]：Sec. 4.2、Eq. 19–21、Appendix B.2/C.1、Fig. 10(a)。默认 W_enc=16，2 层步内加 1 层时序 attention；tokenizer history 变体平均胜率 25.6%，per-step 19.5%，四种子变异较大，不能只凭均值宣称显著优势。
+- [[PaperNotes/Multi_Agent_RL/GLIDE|GLIDE]]：Sec. 4.2、Eq. 19–21、Appendix B.2/C.1、Fig. 10(a)。默认 W_enc=16，2 层步内加 1 层时序 attention；tokenizer history 变体平均胜率 25.6%，per-step 19.5%，四种子变异较大，不能只凭均值宣称显著优势。

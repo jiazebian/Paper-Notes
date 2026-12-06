@@ -415,7 +415,6 @@ def call_claude_code(paper_source: dict, collection_path: str, item_id: int) -> 
 
     arxiv_id = paper_source.get('arxiv_id', '')
     notes_root = PAPER_NOTES_ROOT
-    concepts_root = CONCEPTS_ROOT
 
     # 构建来源信息
     source_lines = []
@@ -465,110 +464,19 @@ def call_claude_code(paper_source: dict, collection_path: str, item_id: int) -> 
 优先使用 HTML 版本，因为可以直接获取在线图片链接！
 """
 
-    prompt = f"""请使用 paper-reader skill 读取并分析这篇论文，生成完整的结构化笔记。
+    prompt = f"""请使用 paper-reader skill 精读这篇论文，生成并保存连贯的讲解笔记。
 
 {source_info}
 Zotero 分类路径: {collection_path}
 Zotero ItemID: {item_id}
 {no_pdf_instruction}
 
-## 质量要求（重要）
-
-参考高质量笔记风格，必须包含：
-
-1. **元信息表格**: 机构、日期、项目主页、对比基线
-2. **内联概念链接**: 在正文中使用 `[[Flow Matching]]`、`[[DiT]]` 链接概念，不只是在文末
-3. **公式格式**: 每个公式包含 "含义" + "符号说明" 小节
-4. **图片格式**: `### Figure X: 英文标题 / 中文标题` + 在线URL + `**说明**:`
-5. **独立锐评**: 遵循 paper-reader 的锐评要求，完整锐评放在笔记标题后第一节，最终答复也以简短锐评开头；给出新意、最强证据、关键缺口或边界和明确判决，关键判断附来源，不把未核实当作缺失
-6. **关联笔记分类**: 分为 "基于"、"对比"、"方法相关"、"硬件/数据相关"
-7. **速查卡片**: ASCII 框格式的快速参考
-
-## 处理规则
-
-1. **图片优先在线链接**：先检查 arXiv HTML 版本 (arxiv.org/html/xxx)，有则用在线图片 URL
-
-## 概念库更新（必须执行）
-
-**每篇论文处理完后，必须为新遇到的技术概念创建笔记！**
-
-### 概念库位置
-{concepts_root}
-
-### 需要创建概念笔记的情况
-1. 论文中首次遇到的技术术语（如 Flow Matching、Action Chunking、DiT）
-2. 论文提出的新方法名（如果是通用概念）
-3. 在笔记中使用了 [[概念]] 链接但该概念笔记不存在
-
-### 概念笔记格式
-```markdown
----
-type: concept
-aliases: [别名1, 别名2]
----
-
-# 概念名称
-
-## 定义
-一句话定义
-
-## 数学形式（如有）
-$$公式$$
-
-## 核心要点
-1. 要点1
-2. 要点2
-
-## 代表工作
-- [[论文1]]: 说明
-- [[论文2]]: 说明
-
-## 相关概念
-- [[相关概念1]]
-```
-
-### 概念目录结构（已存在的分类）
-- 1-生成模型/: Diffusion Model, DiT, VAE, Flow Matching, EDM, Latent Diffusion 等
-- 2-强化学习/: MDP, Policy, Value Function, PPO, GAIL, World Model 等
-- 3-机器人策略/: Action Chunking, Inverse Dynamics Model, Sim-to-Real 等
-- 4-足式运动/: CPG, Curriculum Learning, Privileged Learning 等
-- 5-导航与定位/: VLN 等
-- 如果是新领域，创建新的子目录（如 6-3D视觉/）
-
-### 执行步骤
-1. 分析完论文后，列出笔记中所有 [[概念]] 链接
-2. 检查每个概念是否已存在：查看 `{concepts_root}` 下已有概念笔记
-3. 对于不存在的概念，创建概念笔记文件
-4. 使用 Write 工具写入概念笔记
-
-## 自动分类与 Zotero 同步（重要）
-
-**不要依赖关键词匹配！** 你需要真正理解论文后自主判断分类。
-
-### 分类判断原则
-1. 理解论文的**核心贡献**是什么
-2. 问自己：如果我要找这篇论文，我会去哪个分类找？
-3. 按**主要贡献**分类，而不是使用的技术
-   - 例：用 Diffusion 做机器人控制 → VLA，不是 Diffusion Model
-   - 例：用 3DGS 做 SLAM → SLAM，不是 3DGS
-
-### 分类操作
-使用 zotero_helper.py 脚本：
-- collections: 列出所有分类
-- find-collection "名称": 查找分类ID
-- move <item_id> <collection_id>: 移动论文
-
-### 何时必须移动
-- 当前在 "2025"、"杂项"、"feifeili" 等临时分类 → 必须移动
-- 分类与论文内容明显不符 → 移动
-
-## 保存位置
-
-根据你对论文的理解，保存到对应的 Obsidian 目录：
-- 基本结构：{notes_root}/对应分类路径/
-- 不确定时：{notes_root}/_待整理/
-
-请直接开始处理，不需要确认。提取所有公式、图片和表格。"""
+沿问题、核心思想、设计依赖和证据展开叙述，关键公式与重点图表就地解释。
+可以按论文特点自主组织章节，模板仅作参考；不逐项填表或穷举所有公式图表。
+按 skill 核对来源、版本和阅读范围，保留已有有效信息与批注；缺失材料如实说明。
+保存到 {notes_root} 的现有对应分类，不确定时用 _inbox/；不额外移动 Zotero 条目。
+默认复用已有概念，不扩建概念库，不执行单篇索引或 Git。
+写后读回核实，反馈核心理解、实际路径和材料缺口。"""
 
     try:
         result = subprocess.run(

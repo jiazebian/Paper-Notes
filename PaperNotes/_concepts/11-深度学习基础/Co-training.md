@@ -19,7 +19,7 @@ $$
 3. 关键是统一输入输出接口。
 
 ## 代表工作
-- [[Pi05]]: 把机器人、网页、高层语义和语言指令一起共训。
+- [[PaperNotes/Embodied_AI/Pi05|Pi05]]: 把机器人、网页、高层语义和语言指令一起共训。
 
 ## 相关概念
 - [[Vision-Language-Action Model]]
